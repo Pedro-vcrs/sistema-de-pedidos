@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Lista de Pedidos</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="p-6 bg-gray-100">
+  <h1 class="text-2xl font-bold mb-4">Pedidos</h1>
+  <table class="table-auto w-full bg-white shadow rounded-lg">
+    <tr class="bg-gray-200">
+      <th class="px-4 py-2">Cliente</th>
+      <th class="px-4 py-2">Serviço</th>
+      <th class="px-4 py-2">Status</th>
+      <th class="px-4 py-2">Ações</th>
+    </tr>
+    {% for pedido in pedidos %}
+    <tr class="border-b">
+      <td class="px-4 py-2">{{ pedido.cliente }}</td>
+      <td class="px-4 py-2">{{ pedido.tipo_servico }}</td>
+      <td class="px-4 py-2">{{ pedido.get_status_display }}</td>
+      <td class="px-4 py-2">
+        <a href="{% url 'detalhe_pedido' pedido.id %}" class="text-blue-600">Detalhes</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+</body>
+</html>
